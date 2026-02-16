@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>RESTful JSON-PHP Web Service Client</title>
+ </head>
+<body>
+<h2>
+Please enter boat name to search for in Database Emulator
+
+<p>
+		<form id="target" action="" method="post">
+			Sailboat: <input type="text" id="sailboatName" name ="Sailboat">&nbsp
+			<input type="submit" value="Submit">
+		</form>
+	</p>
+	<br />
+
+-----------------------------------------------------------------------------	
+	<br /><br />
+
+Sailboat information returned from Database Emulator web service:
+	<p>
+    Boat Name: <span id="aboatName"></span>
+    <br />
+    Boat Owner: <span id="aownerName"></span>
+    <br />
+    Number of Sails: <span id="anumberOfSails"></span>
+    <br />
+    Price: <span id="aboatPrice"></span>
+    <br />
+</p>
+	 
+
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js" type="text/javascript"></script>
+
+<script>
+
+$('#target').submit(function(event) {
+
+	event.preventDefault();
+	
+	var boat = $('#sailboatName').val();
+					
+	$.ajax({
+		type: 'POST',
+		url: '../ServiceProvider/SailboatDB_API.php',
+		data: 'Sailboat=' + boat, 
+		dataType: 'json',
+		encode: true
+	})
+	.done(function(data) {
+		$('#sailboatName').text(data.boatString);
+		$('#boatName').text(data.boatName);
+		$('#ownerName').text(data.ownerName);
+		$('#numberOfSails').text(data.numberOfSails);
+        $('#boatPrice').text(data.boatPrice);
+	})
+	.fail(function() {
+		$('#result').text('An error occurred. Please contact your Web Service Administrator.');
+	});
+
+	});
+
+</script>
+</body>
+</html>
